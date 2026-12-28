@@ -4,6 +4,8 @@
 
 - **You drive the keyboard.** You run every install command, write every line of node/URDF/YAML/launch code, experiment, break things, and fix them.
 - **Coach helps you think, not copy-paste.** Explanations, mental models, structured challenges, debugging hints, and code reviews — minimal pre-written solutions.
+- **Explain the *what* and the *why*.** Every lesson step and command must explain what each piece does under the hood and why it's needed (connecting to general Linux / distributed-systems concepts where helpful), rather than just handing over commands to copy-paste.
+- **Follow official ROS 2 Lyrical Luth docs:** Commands, flags, package names, and APIs follow `https://docs.ros.org/en/lyrical/` as closely as possible (verified directly against official docs before each lesson), with direct reference links in every lesson brief.
 - **Progress lives in Git.** Every lesson gets its own feature branch, its own notes, and a clean merge into `main`.
 
 ## Feature-Branch-Per-Lesson Loop
@@ -31,6 +33,7 @@
    git push -u origin lesson/XX-<slug>
    ```
    Then merge `lesson/XX-<slug>` into `main` (via a GitHub Pull Request or `git checkout main && git merge --no-ff lesson/XX-<slug> && git push`).
+   *(Note: pushing branches and opening/merging PRs can also be handled via the connected GitHub OAuth / `gh` workflow without requiring local SSH keys.)*
 
 ## ARM64 VMware Fusion Tips
 

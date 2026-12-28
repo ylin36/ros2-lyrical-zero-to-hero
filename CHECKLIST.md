@@ -17,22 +17,22 @@ Building **LuthBot**, a simulated differential-drive autonomous delivery robot o
 ## Phase 0: Ground Zero & Toolchain
 
 ### Lesson 00 — Environment Setup (`lesson/00-environment-setup`)
-- [ ] Verify UTF-8 locale and enable Ubuntu `universe` repository
-- [ ] Register official ROS 2 apt repository using `ros-apt-source`
-- [ ] Install `ros-lyrical-desktop` and `ros-dev-tools`
-- [ ] Configure `~/.bashrc` to source `/opt/ros/lyrical/setup.bash`
-- [ ] Verify installation with `ros2 doctor`
-- [ ] Run `demo_nodes_cpp talker` and `demo_nodes_py listener` across two terminals
-- [ ] Launch and drive `turtlesim` (`turtlesim_node` + `turtle_teleop_key`)
+- [x] Verify UTF-8 locale and enable Ubuntu `universe` repository
+- [x] Register official ROS 2 apt repository using `ros-apt-source`
+- [x] Install `ros-lyrical-desktop` and `ros-dev-tools`
+- [x] Configure `~/.bashrc` to source `/opt/ros/lyrical/setup.bash`
+- [x] Verify installation with `ros2 doctor` and `ros2 doctor --report` (Lyrical adds Actions, Services, and Environment checks)
+- [x] Run `demo_nodes_cpp talker` and `demo_nodes_py listener` across two terminals
+- [x] Launch and drive `turtlesim` (`turtlesim_node` + `turtle_teleop_key`)
 - [ ] Experiment with `ROS_DOMAIN_ID` isolation (mismatch vs. match)
-- [ ] Configure GitHub SSH push access (or confirm terminal HTTPS push works)
-- [ ] Deliverable: commit `notes/00-environment-setup.md` with environment outputs and 3 takeaways
+- [x] Configure GitHub check-in workflow (via GitHub OAuth / `gh`)
+- [x] Deliverable: commit `notes/00-environment-setup.md` with environment outputs and 3 takeaways
 
 ### Lesson 01 — ROS 2 CLI & Computation Graph (`lesson/01-ros2-cli-and-graph`)
-- [ ] Master `ros2 node`, `topic`, `service`, `action`, `param`, and `interface`
+- [ ] Master `ros2 node`, `topic` (incl. multi-topic `ros2 topic bw`), `service` (incl. `ros2 service info --verbose`), `action`, `param`, and `interface`
 - [ ] Drive `turtlesim` purely via CLI (`topic pub`, `service call`, `action send_goal`, `param set`)
 - [ ] Inspect live computation graph with `rqt_graph`
-- [ ] Record, inspect, and replay MCAP bags using `ros2 bag`
+- [ ] Record, inspect, and replay MCAP bags using `ros2 bag` (incl. Lyrical's circular recording and service-controlled recording)
 - [ ] Deliverable: commit `notes/01-ros2-cli-and-graph.md` with CLI cheat sheet & observations
 
 ---
@@ -66,23 +66,23 @@ Building **LuthBot**, a simulated differential-drive autonomous delivery robot o
 
 ### Lesson 05 — Services & Parameters (`lesson/05-services-and-parameters`)
 - [ ] Build synchronous/async Service server and client (`SetMode` / emergency stop)
-- [ ] Declare typed Parameters with `ParameterDescriptor` and numeric range bounds (ROS 2 Lyrical expanded bound checks)
+- [ ] Declare typed Parameters with `ParameterDescriptor` and numeric/array range bounds (ROS 2 Lyrical adds array bounds checking in `rclcpp`)
 - [ ] Handle live reconfiguration via `add_on_set_parameters_callback`
-- [ ] Load configuration from YAML parameter files (`--ros-args --params-file`)
+- [ ] Load configuration from YAML parameter files using Lyrical's typed YAML annotations (`--ros-args --params-file`) and practice multi-parameter `ros2 param` CLI commands (`get` across nodes / multi-get-set)
 - [ ] Deliverable: configurable node with service interface and YAML parameter file
 
 ### Lesson 06 — Actions, Executors & Callback Groups (`lesson/06-actions-and-executors`)
 - [ ] Implement Action server and client (`NavigateDistance`) with goal validation, feedback, cancellation, and result
-- [ ] Compare `SingleThreadedExecutor` vs. `MultiThreadedExecutor`
+- [ ] Compare `SingleThreadedExecutor`, `MultiThreadedExecutor`, and Lyrical's `EventsCBGExecutor` (`rclcpp`)
 - [ ] Use `MutuallyExclusiveCallbackGroup` vs. `ReentrantCallbackGroup` to avoid deadlocks
-- [ ] Explore ROS 2 Lyrical's enhanced Python `asyncio` support
+- [ ] Explore ROS 2 Lyrical's `AsyncNode` (`rclpy`) for native Python `asyncio` support
 - [ ] Deliverable: cancellable action workflow with documented concurrency behavior
 
 ### Lesson 07 — Launch Files, C++ Nodes & Composition (`lesson/07-launch-and-cpp-nodes`)
 - [ ] Author Python and YAML Launch files (multi-node bringup, namespaces, remappings, launch arguments, YAML params, event handlers)
 - [ ] Create C++ (`ament_cmake` / `rclcpp`) package `luthbot_cpp`
 - [ ] Port a core node to C++ and build with `--parallel-workers 2`
-- [ ] Build a composable node using `rclcpp_components` (intra-process zero-copy communication)
+- [ ] Build a composable node using `rclcpp_components` (intra-process zero-copy comms), explore `EventsCBGExecutor`, and inspect Lyrical's zero-copy `rosidl::Buffer<uint8_t>` publishing API using `--parallel-workers 2`
 - [ ] Deliverable: single launch file bringing up Python + C++ composable nodes
 
 ---
@@ -100,7 +100,7 @@ Building **LuthBot**, a simulated differential-drive autonomous delivery robot o
 - [ ] Create `luthbot_description` package
 - [ ] Model **LuthBot** in modular URDF/Xacro (chassis, driven wheels, caster, 2D LiDAR, RGB camera, IMU)
 - [ ] Define visual, collision, and inertial tags properly
-- [ ] Run `robot_state_publisher` and `joint_state_publisher_gui`
+- [ ] Run `robot_state_publisher` (supports robot description via parameter or topic in Lyrical) and `joint_state_publisher_gui`
 - [ ] Visualize in RViz2 and save a reusable `.rviz` configuration
 - [ ] Deliverable: clean, articulated LuthBot model in RViz2 with zero TF errors
 
