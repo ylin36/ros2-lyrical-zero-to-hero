@@ -6,7 +6,7 @@ Building **LuthBot**, a simulated differential-drive autonomous delivery robot o
 
 | Phase | Focus | Lessons | Status |
 | :--- | :--- | :--- | :--- |
-| **Phase 0** | Ground Zero & Toolchain | `00` – `01` | In Progress |
+| **Phase 0** | Ground Zero & Toolchain | `00` – `01` | Complete |
 | **Phase 1** | Core ROS 2 Programming (Python → C++) | `02` – `07` | Not Started |
 | **Phase 2** | Robot Modeling, Transforms & Simulation | `08` – `10` | Not Started |
 | **Phase 3** | Control, Perception, SLAM & Autonomy | `11` – `14` | Not Started |
@@ -24,16 +24,16 @@ Building **LuthBot**, a simulated differential-drive autonomous delivery robot o
 - [x] Verify installation with `ros2 doctor` and `ros2 doctor --report` (Lyrical adds Actions, Services, and Environment checks)
 - [x] Run `demo_nodes_cpp talker` and `demo_nodes_py listener` across two terminals
 - [x] Launch and drive `turtlesim` (`turtlesim_node` + `turtle_teleop_key`)
-- [ ] Experiment with `ROS_DOMAIN_ID` isolation (mismatch vs. match)
+- [x] Experiment with `ROS_DOMAIN_ID` isolation (mismatch vs. match)
 - [x] Configure GitHub check-in workflow (via GitHub OAuth / `gh`)
 - [x] Deliverable: commit `notes/00-environment-setup.md` with environment outputs and 3 takeaways
 
 ### Lesson 01 — ROS 2 CLI & Computation Graph (`lesson/01-ros2-cli-and-graph`)
-- [ ] Master `ros2 node`, `topic` (incl. multi-topic `ros2 topic bw`), `service` (incl. `ros2 service info --verbose`), `action`, `param`, and `interface`
-- [ ] Drive `turtlesim` purely via CLI (`topic pub`, `service call`, `action send_goal`, `param set`)
-- [ ] Inspect live computation graph with `rqt_graph`
-- [ ] Record, inspect, and replay MCAP bags using `ros2 bag` (incl. Lyrical's circular recording and service-controlled recording)
-- [ ] Deliverable: commit `notes/01-ros2-cli-and-graph.md` with CLI cheat sheet & observations
+- [x] Master `ros2 node`, `topic` (incl. multi-topic `ros2 topic bw`), `service` (incl. `ros2 service info --verbose`), `action`, `param`, and `interface`
+- [x] Drive `turtlesim` purely via CLI (`topic pub`, `service call`, `action send_goal`, `param set`)
+- [x] Inspect live computation graph with `rqt_graph`
+- [x] Record, inspect, and replay MCAP bags using `ros2 bag` (incl. Lyrical's circular recording and service-controlled recording)
+- [x] Deliverable: commit `notes/01-ros2-cli-and-graph.md` with CLI cheat sheet & observations
 
 ---
 
